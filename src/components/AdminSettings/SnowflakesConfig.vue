@@ -5,15 +5,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <template>
 	<div>
 		<NcCheckboxRadioSwitch
-			:model-value="value.enabled"
-			:type="'switch'"
-			@update:model-value="toggleEnable">
+			:modelValue="value.enabled"
+			type="switch"
+			@update:modelValue="toggleEnable">
 			{{ t('snowflakestheme', 'Enable the snowflakes globally') }}
 		</NcCheckboxRadioSwitch>
 		<NcCheckboxRadioSwitch
-			:model-value="value.enabledPublicly"
-			:type="'switch'"
-			@update:model-value="toggleEnablePublicly">
+			:modelValue="value.enabledPublicly"
+			type="switch"
+			@update:modelValue="toggleEnablePublicly">
 			{{ t('snowflakestheme', 'Enable the snowflakes on public pages') }}
 		</NcCheckboxRadioSwitch>
 		<div class="settings">
@@ -37,8 +37,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 				<ColorSelector
 					:value="col"
 					:palette="colorPalette"
-					:num-colors="value.color.length"
-					@drop-color="removeColor(idx)"
+					:numColors="value.color.length"
+					@dropColor="removeColor(idx)"
 					@update:value="setColor(idx, $event)" />
 			</template>
 			<div class="label" />
@@ -107,14 +107,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 </template>
 
 <script>
-import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
 import NcButton from '@nextcloud/vue/components/NcButton'
-
-import ColorSelector from './ColorSelector.vue'
-
+import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
 import PlusIcon from 'vue-material-design-icons/Plus.vue'
-
 import NumericInput from '../NumericInput.vue'
+import ColorSelector from './ColorSelector.vue'
 
 export default {
 	name: 'SnowflakesConfig',
@@ -125,6 +122,7 @@ export default {
 		NumericInput,
 		ColorSelector,
 	},
+
 	props: {
 		value: {
 			type: Object,
@@ -133,6 +131,7 @@ export default {
 			},
 		},
 	},
+
 	emits: ['update:value', 'update:color'],
 	data() {
 		return {
@@ -146,62 +145,74 @@ export default {
 			],
 		}
 	},
+
 	methods: {
 		toggleEnable() {
 			const ret = this.value
 			ret.enabled = !ret.enabled
 			this.$emit('update:value', ret)
 		},
+
 		toggleEnablePublicly() {
 			const ret = this.value
 			ret.enabledPublicly = !ret.enabledPublicly
 			this.$emit('update:value', ret)
 		},
+
 		setNumFlakes(ev) {
 			const ret = this.value
 			ret.numFlakes = ev
 			this.$emit('update:value', ret)
 		},
+
 		setColor(idx, ev) {
 			const ret = this.value.color
 			ret[idx] = ev
 			this.$emit('update:color', ret)
 		},
+
 		addColor() {
 			const ret = this.value.color
 			ret.push('#FFF')
 			this.$emit('update:color', ret)
 		},
+
 		removeColor(idx) {
 			const ret = this.value.color
 			ret.splice(idx, 1)
 			this.$emit('update:color', ret)
 		},
+
 		setSpeed(ev) {
 			const ret = this.value
 			ret.speed = ev
 			this.$emit('update:value', ret)
 		},
+
 		setMinSize(ev) {
 			const ret = this.value
 			ret.size.min = ev
 			this.$emit('update:value', ret)
 		},
+
 		setMaxSize(ev) {
 			const ret = this.value
 			ret.size.max = ev
 			this.$emit('update:value', ret)
 		},
+
 		setRefresh(ev) {
 			const ret = this.value
 			ret.refresh = ev
 			this.$emit('update:value', ret)
 		},
+
 		setMultiplier(ev) {
 			const ret = this.value
 			ret.lrMultiplicator = ev
 			this.$emit('update:value', ret)
 		},
+
 		setDivider(ev) {
 			const ret = this.value
 			ret.lrDivider = ev

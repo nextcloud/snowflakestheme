@@ -5,10 +5,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <template>
 	<div class="color-picker">
 		<NcColorPicker
-			:model-value="value"
+			:modelValue="value"
 			:palette="palette"
-			:advanced-fields="false"
-			@update:model-value="$emit('update:value', $event)">
+			:advancedFields="false"
+			@update:modelValue="$emit('update:value', $event)">
 			<div class="color-row">
 				<div class="color-preview" :style="{ 'background-color': value }" />
 				<NcButton>{{ t('snowflakestheme', 'Change color') }}</NcButton>
@@ -16,7 +16,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 		</NcColorPicker>
 		<NcButton
 			class="color-removal"
-			type="tertiary"
+			variant="tertiary"
 			:disabled="numColors <= 1"
 			@click="$emit('dropColor')">
 			{{ t('snowflakestheme', 'Drop color') }}
@@ -28,8 +28,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 </template>
 
 <script>
-import NcColorPicker from '@nextcloud/vue/components/NcColorPicker'
 import NcButton from '@nextcloud/vue/components/NcButton'
+import NcColorPicker from '@nextcloud/vue/components/NcColorPicker'
 import DeleteIcon from 'vue-material-design-icons/Delete.vue'
 
 export default {
@@ -39,6 +39,7 @@ export default {
 		NcColorPicker,
 		DeleteIcon,
 	},
+
 	props: ['value', 'palette', 'numColors'],
 	emits: ['update:value', 'dropColor'],
 }
