@@ -21,67 +21,49 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 </template>
 
 <script>
-import NcSettingsSection from '@nextcloud/vue/components/NcSettingsSection'
-import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
-
 import axios from '@nextcloud/axios'
 import { generateUrl } from '@nextcloud/router'
-
+import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
+import NcSettingsSection from '@nextcloud/vue/components/NcSettingsSection'
 import SnowflakesConfig from './SnowflakesConfig.vue'
 
 export default {
-	name: 'Settings',
+	name: 'UserSettings',
 	components: {
 		NcSettingsSection,
 		NcLoadingIcon,
 		SnowflakesConfig,
 	},
+
 	data() {
 		return {
 			config: {
-				enabled: true,
-				enabledPublicly: true,
-				numFlakes: 35,
-				color: ['#DDDDDD', '#EEEEEE'],
-				speed: 0.75,
-				size: {
-					min: 5,
-					max: 20,
-				},
-				refresh: 15,
-				lrMultiplicator: 10,
-				lrDivider: 20,
+				disabledForUser: false,
 			},
+
 			showLoading: true,
 		}
 	},
+
 	beforeMount() {
 		this.showLoading = true
-		const url = generateUrl('/apps/snowflakestheme/globalSettings')
+		const url = generateUrl('/apps/snowflakestheme/userSettings')
 		axios.get(url).then((rcv) => {
-			const oldColor = [...rcv.data.color]
 			this.updateConfig(rcv.data, false)
-			this.updateColor(oldColor, false)
 			this.showLoading = false
 		})
 	},
+
 	methods: {
 		updateConfig(ev, store) {
-			const oldColors = this.config.color
 			this.config = ev
-			this.updateColor(oldColors, false)
 			if (store) {
 				this.storeData()
 			}
 		},
-		updateColor(colors, store) {
-			this.config.color.splice(0, Infinity, ...colors)
-			if (store) {
-				this.storeData()
-			}
-		},
+
 		storeData() {
-			const url = generateUrl('/apps/snowflakestheme/globalSettings')
+			const url = generateUrl('/apps/snowflakestheme/userSettings')
 			const data = {
 				value: this.config,
 			}

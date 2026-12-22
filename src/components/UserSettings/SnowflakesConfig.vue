@@ -5,9 +5,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <template>
 	<div>
 		<NcCheckboxRadioSwitch
-			:model-value="value.disabledForUser"
-			:type="'switch'"
-			@update:model-value="toggleDisabled">
+			:modelValue="value.disabledForUser"
+			type="switch"
+			@update:modelValue="toggleDisabled">
 			{{ t('snowflakestheme', 'Disable the app for the current user') }}
 		</NcCheckboxRadioSwitch>
 	</div>
@@ -21,6 +21,7 @@ export default {
 	components: {
 		NcCheckboxRadioSwitch,
 	},
+
 	props: {
 		value: {
 			type: Object,
@@ -29,6 +30,7 @@ export default {
 			},
 		},
 	},
+
 	emits: ['update:value'],
 	methods: {
 		toggleDisabled() {
@@ -39,5 +41,3 @@ export default {
 	},
 }
 </script>
-
-<style lang="scss" scoped></style>

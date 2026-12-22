@@ -16,6 +16,7 @@ export default {
 	components: {
 		NcTextField,
 	},
+
 	props: {
 		value: {
 			type: Number,
@@ -23,18 +24,21 @@ export default {
 				return 35
 			},
 		},
+
 		min: {
 			type: Number,
 			default() {
 				return 5
 			},
 		},
+
 		max: {
 			type: Number,
 			default() {
 				return 100
 			},
 		},
+
 		float: {
 			type: Boolean,
 			default() {
@@ -42,12 +46,14 @@ export default {
 			},
 		},
 	},
+
 	emits: ['update:value'],
 	data() {
 		return {
 			currentValue: '0',
 		}
 	},
+
 	computed: {
 		validNumber() {
 			let re
@@ -56,8 +62,9 @@ export default {
 			} else {
 				re = /^\s*[0-9]+\s*$/
 			}
-			return this.currentValue.match(re) != null
+			return this.currentValue.match(re) !== null
 		},
+
 		numericValue() {
 			if (this.float) {
 				return parseFloat(this.currentValue)
@@ -65,6 +72,7 @@ export default {
 				return parseInt(this.currentValue)
 			}
 		},
+
 		valid() {
 			return (
 				this.validNumber
@@ -72,18 +80,22 @@ export default {
 				&& this.numericValue <= this.max
 			)
 		},
+
 		error() {
 			return !this.valid
 		},
 	},
+
 	watch: {
 		value(val) {
 			this.currentValue = String(val)
 		},
 	},
+
 	beforeMount() {
 		this.currentValue = String(this.value)
 	},
+
 	methods: {
 		onChange() {
 			if (!this.error) {
